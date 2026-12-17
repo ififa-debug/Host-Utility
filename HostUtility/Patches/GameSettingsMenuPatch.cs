@@ -29,7 +29,8 @@ public class GameSettingsMenuPatch
         CreateToggle(__instance, "Kick Suspected Bots", plugin.KickSuspectedBots.Value, b => plugin.KickSuspectedBots.Value = b, ref y);
 
         CreateHeader(__instance, "Join Conditions", ref y);
-        CreateInt(__instance, "Minimum Level", plugin.MinLevel.Value, 5, new FloatRange(0, 100), i => plugin.MinLevel.Value = (int)i, ref y);
+        float maxMinLevel = OperatingSystem.IsAndroid() || OperatingSystem.IsIOS() ? float.MaxValue : 100;
+CreateInt(__instance, "Minimum Level", plugin.MinLevel.Value, 5, new FloatRange(0, maxMinLevel), i => plugin.MinLevel.Value = (int)i, ref y);
         
         CreateHeader(__instance, "Ban Lists", ref y);
         foreach (var banList in BanListManager.Providers)
